@@ -1,7 +1,20 @@
 ---
 title: "erhs535-final-project"
-output: html_document
+output: 
+  flexdashboard::flex_dashboard:
+    orientation: rows
+    social: menu
+    source_code: embed
 ---
+
+```{r setup, include=FALSE}
+library(plotly)
+library(maps)
+knitr::opts_chunk$set(message = FALSE)
+```
+
+Row {data-height=600}
+--------------------------------------------------------------------------------
 
 ```{r}
 water_insecurity_2022 <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv')
@@ -30,10 +43,5 @@ water_insecurity_combined <- bind_rows(water_insecurity_2022,
   separate_wider_delim(cols = name, 
                        delim = ", ", 
                        names = c("county", "state"))
-```
-
-```{r}
-library(leaflet)
-
 ```
 
