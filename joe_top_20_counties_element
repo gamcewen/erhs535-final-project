@@ -26,3 +26,32 @@ county_2023 <- water_insecurity_2023 %>%
     lacking_plumbing_2023 =
       total_pop * (percent_lacking_plumbing / 100)
   )
+
+# Join years and calculate change
+
+county_change <- county_2022 %>%
+  inner_join(
+    county_2023,
+    by = c("geoid", "name")
+  ) %>%
+  mutate(
+    change_people =
+      lacking_plumbing_2023 -
+      lacking_plumbing_2022,
+    
+    abs_change =
+      abs(change_people),
+    
+    direction =
+      if_else(
+        change_people < 0,
+        "Decrease",
+        "Increase"
+      )
+  )
+
+# Top 20, absolute change
+
+top20_counties <- county_change %>%
+  arrange(desc(abs_change)) %>%
+  slice_head(n = 20)
