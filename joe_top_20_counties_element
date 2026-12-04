@@ -164,6 +164,7 @@ county_plot <- ggplot(
   )
 
 county_plot
+
 ggsave(
   filename = "top20_counties_diverging.png",
   plot = county_plot,
