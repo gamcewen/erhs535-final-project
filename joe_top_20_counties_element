@@ -55,3 +55,21 @@ county_change <- county_2022 %>%
 top20_counties <- county_change %>%
   arrange(desc(abs_change)) %>%
   slice_head(n = 20)
+
+# Order counties from largest improvement to largest increase
+
+top20_counties <- top20_counties %>%
+  arrange(change_people) %>%
+  mutate(
+    name = factor(
+      name,
+      levels = name
+    )
+  )
+
+max_change <- max(
+  abs(top20_counties$change_people),
+  na.rm = TRUE
+)
+
+label_buffer <- max_change * 0.08
