@@ -72,7 +72,7 @@ state_change <- state_2022 %>%
       )
   )
 
-# Select Top 20 States --------------------------------------------------------
+# Select Top 20 States
 
 top20_states <- state_change %>%
   arrange(desc(absolute_change)) %>%
@@ -96,6 +96,13 @@ top20_states <- top20_states %>%
       change_per_100k
     )
   )
+
+max_change <- max(
+  abs(top20_states$change_per_100k),
+  na.rm = TRUE
+)
+
+label_buffer <- max_change * 0.25
 
 # Create plot
 
