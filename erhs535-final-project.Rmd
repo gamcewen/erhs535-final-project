@@ -59,6 +59,9 @@ p <- ggplot(county_map) +
   theme_void()
 ggplotly(p, tooltip = "text")
 ```
+Row {data-height=400}
+------------------------------------------------------------------------------
+
 ### Counties with the largest change
 
 ```{r}
@@ -227,6 +230,5 @@ ggsave(
 )
 ```
 
-Row {data-height=400}
-------------------------------------------------------------------------------
+
 
