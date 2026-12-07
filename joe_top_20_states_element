@@ -104,7 +104,7 @@ max_change <- max(
 
 label_buffer <- max_change * 0.25
 
-# Create Plot -----------------------------------------------------------------
+# Create Plot
 
 state_plot <- ggplot(
   top20_states,
