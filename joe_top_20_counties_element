@@ -2,11 +2,13 @@ library(tidyverse)
 library(scales)
 
 water_insecurity_2022 <- read_csv(
-  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv"
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv",
+  show_col_types = FALSE
 )
 
 water_insecurity_2023 <- read_csv(
-  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2023.csv"
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2023.csv",
+  show_col_types = FALSE
 )
 
 # Residents lacking plumbing
