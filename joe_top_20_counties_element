@@ -104,53 +104,50 @@ max_change <- max(
 
 label_buffer <- max_change * 0.25
 
-# Create plot
+# Create Plot -----------------------------------------------------------------
 
-county_plot <- ggplot(
-  top20_counties,
+state_plot <- ggplot(
+  top20_states,
   aes(
-    x = change_people,
-    y = name
+    x = change_per_100k,
+    y = state
   )
 ) +
-  
+
   geom_vline(
     xintercept = 0,
-    color = "black",
     linewidth = 0.8,
+    color = "black",
     linetype = "dashed"
   ) +
-  
+
   geom_segment(
     aes(
       x = 0,
-      xend = change_people,
-      y = name,
-      yend = name,
+      xend = change_per_100k,
+      y = state,
+      yend = state,
       color = direction
     ),
-    linewidth = 1.25
+    linewidth = 1.3
   ) +
-  
+
   geom_point(
     aes(
       color = direction
     ),
     size = 4
   ) +
-  
+
   geom_text(
     aes(
-      label = comma(round(change_people))
+      label = label_text,
+      hjust = hjust_value
     ),
-    hjust = ifelse(
-      top20_counties$change_people < 0,
-      1.6,
-      -0.6
-    ),
-    size = 3.3
+    size = 3.5,
+    show.legend = FALSE
   ) +
-  
+
   scale_color_manual(
     values = c(
       "Decrease" = "#1F78B4",
@@ -158,27 +155,27 @@ county_plot <- ggplot(
     ),
     name = "Direction of Change"
   ) +
-  
+
   scale_x_continuous(
     labels = comma
   ) +
-  
+
   coord_cartesian(
     xlim = c(
       -(max_change + label_buffer),
       (max_change + label_buffer)
     )
   ) +
-  
+
   labs(
-    title = "Counties with the Largest Changes in Plumbing Insecurity",
-    subtitle = "Top 20 counties ranked by change in residents lacking complete plumbing, 2022–2023",
-    x = "Change in Residents Lacking Complete Plumbing",
+    title = "States with the Largest Changes in Plumbing Insecurity",
+    subtitle = "Top 20 states ranked by change in residents lacking complete plumbing per 100,000 residents (2022–2023)",
+    x = "Change in Residents Lacking Complete Plumbing per 100,000 Residents",
     y = NULL
   ) +
-  
+
   theme_minimal(base_size = 12) +
-  
+
   theme(
     plot.title = element_text(
       face = "bold",
@@ -193,11 +190,13 @@ county_plot <- ggplot(
     axis.text.y = element_text(size = 9)
   )
 
-county_plot
+print(state_plot)
+
+# Save Plot 
 
 ggsave(
-  filename = "top20_counties_diverging.png",
-  plot = county_plot,
+  filename = "figures/top20_states_plumbing_change_per100k.png",
+  plot = state_plot,
   width = 11,
   height = 8,
   dpi = 300
