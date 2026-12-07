@@ -60,6 +60,7 @@ p <- ggplot(county_map) +
   theme_void()
 ggplotly(p, tooltip = "text")
 ```
+
 Row {data-height=400}
 ------------------------------------------------------------------------------
 
@@ -70,7 +71,7 @@ Row {data-height=400}
 
 county_2022 <- water_insecurity_2022 %>%
   transmute(
-    geoid,
+    GEOID,
     name,
     lacking_plumbing_2022 =
       total_pop * (percent_lacking_plumbing / 100)
@@ -78,7 +79,7 @@ county_2022 <- water_insecurity_2022 %>%
 
 county_2023 <- water_insecurity_2023 %>%
   transmute(
-    geoid,
+    GEOID,
     name,
     lacking_plumbing_2023 =
       total_pop * (percent_lacking_plumbing / 100)
@@ -221,19 +222,8 @@ county_plot <- ggplot(
   )
 
 county_plot
-
-ggsave(
-  filename = "top20_counties_diverging.png",
-  plot = county_plot,
-  width = 11,
-  height = 8,
-  dpi = 300
-)
 ```
 
-<<<<<<< HEAD
-
-=======
 ### Change in Plumbing Accessibility 2022-2023 by County
 
 ```{r}
@@ -265,7 +255,4 @@ ggplot (plumbing_change, aes (x = plumbing_difference)) +
   theme_dark()
 ```
 
-Row {data-height=400}
-------------------------------------------------------------------------------
->>>>>>> 3e50ed6ea94f2e8b74aeae613a6cd02a1bc128ea
 
