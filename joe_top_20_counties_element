@@ -11,22 +11,16 @@ water_insecurity_2023 <- read_csv(
   show_col_types = FALSE
 )
 
-# Residents lacking plumbing
+# Pull state names
 
-county_2022 <- water_insecurity_2022 %>%
-  transmute(
-    geoid,
-    name,
-    lacking_plumbing_2022 =
-      total_pop * (percent_lacking_plumbing / 100)
+water_insecurity_2022 <- water_insecurity_2022 %>%
+  mutate(
+    state = sub("^.*, ", "", name)
   )
 
-county_2023 <- water_insecurity_2023 %>%
-  transmute(
-    geoid,
-    name,
-    lacking_plumbing_2023 =
-      total_pop * (percent_lacking_plumbing / 100)
+water_insecurity_2023 <- water_insecurity_2023 %>%
+  mutate(
+    state = sub("^.*, ", "", name)
   )
 
 # Join years and calculate change
