@@ -63,15 +63,22 @@ ggplotly(p, tooltip = "text")
 
 Row {data-height=400}
 ------------------------------------------------------------------------------
-
 ### Counties with the largest change
 
 ```{r}
+water_insecurity_2022 <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv"
+)
+
+water_insecurity_2023 <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2023.csv"
+)
+
 # Residents lacking plumbing
 
 county_2022 <- water_insecurity_2022 %>%
   transmute(
-    GEOID,
+    geoid,
     name,
     lacking_plumbing_2022 =
       total_pop * (percent_lacking_plumbing / 100)
@@ -79,7 +86,7 @@ county_2022 <- water_insecurity_2022 %>%
 
 county_2023 <- water_insecurity_2023 %>%
   transmute(
-    GEOID,
+    geoid,
     name,
     lacking_plumbing_2023 =
       total_pop * (percent_lacking_plumbing / 100)
