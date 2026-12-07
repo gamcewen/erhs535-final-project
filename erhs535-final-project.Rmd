@@ -15,6 +15,7 @@ library(tidyverse)
 library(sf)
 library(ggplot2)
 library(plotly)
+library(tidyr)
 knitr::opts_chunk$set(message = FALSE)
 ```
 
@@ -225,6 +226,37 @@ ggsave(
   height = 8,
   dpi = 300
 )
+```
+
+### Change in Plumbing Accessibility 2022-2023 by County
+
+```{r}
+water_insecurity_combined <- bind_rows(water_insecurity_2022, water_insecurity_2023) %>% 
+  separate_wider_delim(cols = name, delim = ", ", names = c("county", "state"))
+
+water_insecurity_combined
+
+plumbing_change <- water_insecurity_combined %>%
+  select (state, county, year, percent_lacking_plumbing) %>%
+  pivot_wider (names_from = year, values_from = percent_lacking_plumbing, 
+               names_prefix = "plum_change_") %>%
+  filter(!is.na(plum_change_2022), !is.na(plum_change_2023)) %>%
+  mutate (plumbing_difference = plum_change_2022 - plum_change_2023)
+
+plumbing_change
+
+
+library (ggplot2)
+
+ggplot (plumbing_change, aes (x = plumbing_difference)) +
+  geom_histogram (bins = 30, fill = "skyblue") + 
+  geom_vline(xintercept = 0, linetype = "dashed", color = "red") +
+  annotate("text", x = -0.3, y = -7, label = "<- Decrease in plumbing access") +
+  annotate("text", x = 0.3, y = -7, label = "Increase in plumbing access ->") +
+  labs (title = "Change in Percentage of Population Lacking Plumbing from 2022 to 2023 by County",
+        x = "Percentage Increase of Population with Access to Plumbing",
+        y = "Number of Counties") +
+  theme_dark()
 ```
 
 Row {data-height=400}
