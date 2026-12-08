@@ -2,104 +2,134 @@ library(tidyverse)
 library(scales)
 
 water_insecurity_2022 <- read_csv(
-  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv"
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv",
+  show_col_types = FALSE
 )
 
 water_insecurity_2023 <- read_csv(
-  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2023.csv"
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2023.csv",
+  show_col_types = FALSE
 )
 
-# Residents lacking plumbing
+# Pull state names
 
-county_2022 <- water_insecurity_2022 %>%
-  transmute(
-    geoid,
-    name,
-    lacking_plumbing_2022 =
-      total_pop * (percent_lacking_plumbing / 100)
+water_insecurity_2022 <- water_insecurity_2022 %>%
+  mutate(
+    state = sub("^.*, ", "", name)
   )
 
-county_2023 <- water_insecurity_2023 %>%
-  transmute(
-    geoid,
-    name,
-    lacking_plumbing_2023 =
-      total_pop * (percent_lacking_plumbing / 100)
+water_insecurity_2023 <- water_insecurity_2023 %>%
+  mutate(
+    state = sub("^.*, ", "", name)
   )
 
 # Join years and calculate change
 
-county_change <- county_2022 %>%
+state_2022 <- water_insecurity_2022 %>%
+  mutate(
+    residents_lacking_plumbing =
+      total_pop * (percent_lacking_plumbing / 100)
+  ) %>%
+  group_by(state) %>%
+  summarize(
+    residents_2022 = sum(residents_lacking_plumbing, na.rm = TRUE),
+    population_2022 = sum(total_pop, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+state_2023 <- water_insecurity_2023 %>%
+  mutate(
+    residents_lacking_plumbing =
+      total_pop * (percent_lacking_plumbing / 100)
+  ) %>%
+  group_by(state) %>%
+  summarize(
+    residents_2023 = sum(residents_lacking_plumbing, na.rm = TRUE),
+    population_2023 = sum(total_pop, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+state_change <- state_2022 %>%
   inner_join(
-    county_2023,
-    by = c("geoid", "name")
+    state_2023,
+    by = "state"
   ) %>%
   mutate(
     change_people =
-      lacking_plumbing_2023 -
-      lacking_plumbing_2022,
+      residents_2023 - residents_2022,
     
-    abs_change =
-      abs(change_people),
+    change_per_100k =
+      (change_people / population_2023) * 100000,
+    
+    absolute_change =
+      abs(change_per_100k),
     
     direction =
       if_else(
-        change_people < 0,
+        change_per_100k < 0,
         "Decrease",
         "Increase"
       )
   )
 
-# Top 20, absolute change
+# Select Top 20 States
 
-top20_counties <- county_change %>%
-  arrange(desc(abs_change)) %>%
-  slice_head(n = 20)
+top20_states <- state_change %>%
+  arrange(desc(absolute_change)) %>%
+  slice_head(n = 20) %>%
+  arrange(change_per_100k)
 
 # Order counties from largest improvement to largest increase
 
-top20_counties <- top20_counties %>%
-  arrange(change_people) %>%
+top20_states <- top20_states %>%
   mutate(
-    name = factor(
-      name,
-      levels = name
+    state = factor(state, levels = state),
+    
+    hjust_value = if_else(
+      change_per_100k < 0,
+      1.8,
+      -0.8
+    ),
+    
+    label_text = sprintf(
+      "%+.1f",
+      change_per_100k
     )
   )
 
 max_change <- max(
-  abs(top20_counties$change_people),
+  abs(top20_states$change_per_100k),
   na.rm = TRUE
 )
 
-label_buffer <- max_change * 0.08
+label_buffer <- max_change * 0.25
 
-# Create plot
+# Create Plot
 
-county_plot <- ggplot(
-  top20_counties,
+state_plot <- ggplot(
+  top20_states,
   aes(
-    x = change_people,
-    y = name
+    x = change_per_100k,
+    y = state
   )
 ) +
   
   geom_vline(
     xintercept = 0,
-    color = "black",
     linewidth = 0.8,
+    color = "black",
     linetype = "dashed"
   ) +
   
   geom_segment(
     aes(
       x = 0,
-      xend = change_people,
-      y = name,
-      yend = name,
+      xend = change_per_100k,
+      y = state,
+      yend = state,
       color = direction
     ),
-    linewidth = 1.25
+    linewidth = 1.3
   ) +
   
   geom_point(
@@ -111,14 +141,11 @@ county_plot <- ggplot(
   
   geom_text(
     aes(
-      label = comma(round(change_people))
+      label = label_text,
+      hjust = hjust_value
     ),
-    hjust = ifelse(
-      top20_counties$change_people < 0,
-      1.6,
-      -0.6
-    ),
-    size = 3.3
+    size = 3.5,
+    show.legend = FALSE
   ) +
   
   scale_color_manual(
@@ -141,9 +168,9 @@ county_plot <- ggplot(
   ) +
   
   labs(
-    title = "Counties with the Largest Changes in Plumbing Insecurity",
-    subtitle = "Top 20 counties ranked by change in residents lacking complete plumbing, 2022–2023",
-    x = "Change in Residents Lacking Complete Plumbing",
+    title = "States with the Largest Changes in Plumbing Insecurity",
+    subtitle = "Top 20 states ranked by change in residents lacking complete plumbing per 100,000 residents (2022–2023)",
+    x = "Change in Residents Lacking Complete Plumbing per 100,000 Residents",
     y = NULL
   ) +
   
@@ -163,12 +190,4 @@ county_plot <- ggplot(
     axis.text.y = element_text(size = 9)
   )
 
-county_plot
-
-ggsave(
-  filename = "top20_counties_diverging.png",
-  plot = county_plot,
-  width = 11,
-  height = 8,
-  dpi = 300
-)
+print(state_plot)
