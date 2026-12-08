@@ -29,7 +29,7 @@ Row {data-height=600}
 water_insecurity_2022 <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv')
 water_insecurity_2023 <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2023.csv')
 water_insecurity <- bind_rows(water_insecurity_2022, 
-                                       water_insecurity_2023) %>% 
+                              water_insecurity_2023) %>% 
   separate_wider_delim(cols = name, 
                        delim = ", ", 
                        names = c("county", "state"))
@@ -44,13 +44,16 @@ water_insecurity_2023 <- water_insecurity_2023 %>%
 counties <- counties(cb = TRUE,
                      year = 2023,
                      class = "sf")
-county_map <- counties %>% 
+counties_shifted <- shift_geometry(input_sf = counties) %>% 
+  st_make_valid() %>%
+  st_cast("MULTIPOLYGON")
+counties_map <- counties_shifted %>% 
   left_join(water_insecurity_2023,
             by = "GEOID") %>% 
   mutate(tooltip = paste0("% lacking plumbing: ",
                           round(percent_lacking_plumbing, 
                                 digits = 3)))
-p <- ggplot(county_map) +
+p <- ggplot(counties_map) +
   geom_sf(aes(fill = percent_lacking_plumbing,
               text = tooltip),
           color = alpha("white", 
