@@ -41,6 +41,6 @@ p <- ggplot(counties_map) +
           linewidth = 0.1) +
   scale_fill_viridis_c(name = "% lacking plumbing",
                        option = "magma") +
-  theme_void()
-ggplotly(p, tooltip = "text")
+  theme_void() +
+  theme(legend.position = "none")
 ggplotly(p, tooltip = "text")
