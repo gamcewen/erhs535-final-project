@@ -24,13 +24,16 @@ water_insecurity_2023 <- water_insecurity_2023 %>%
 counties <- counties(cb = TRUE,
                      year = 2023,
                      class = "sf")
-county_map <- counties %>% 
+counties_shifted <- shift_geometry(input_sf = counties) %>% 
+  st_make_valid() %>%
+  st_cast("MULTIPOLYGON")
+counties_map <- counties_shifted %>% 
   left_join(water_insecurity_2023,
             by = "GEOID") %>% 
   mutate(tooltip = paste0("% lacking plumbing: ",
                           round(percent_lacking_plumbing, 
                                 digits = 3)))
-p <- ggplot(county_map) +
+p <- ggplot(counties_map) +
   geom_sf(aes(fill = percent_lacking_plumbing,
               text = tooltip),
           color = alpha("white", 
@@ -40,4 +43,4 @@ p <- ggplot(county_map) +
                        option = "magma") +
   theme_void()
 ggplotly(p, tooltip = "text")
-
+ggplotly(p, tooltip = "text")
