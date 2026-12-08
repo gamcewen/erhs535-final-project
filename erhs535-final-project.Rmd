@@ -23,9 +23,9 @@ knitr::opts_chunk$set(message = FALSE)
 Row {data-height=600}
 ------------------------------------------------------------------------------
 
-### Water insecturity across US counties (2023)
+### Water insecurity across US counties (2023)
 
-```{r geographic_element}
+```{r map}
 water_insecurity_2022 <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv')
 water_insecurity_2023 <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2023.csv')
 water_insecurity <- bind_rows(water_insecurity_2022, 
@@ -68,9 +68,9 @@ ggplotly(p, tooltip = "text")
 Row {data-height=400}
 ------------------------------------------------------------------------------
 
-### States with the largest change
+### States with the largest changes (2022-23)
 
-```{r}
+```{r top_states}
 water_insecurity_2022 <- read_csv(
   "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv",
   show_col_types = FALSE
@@ -263,9 +263,9 @@ state_plot <- ggplot(
 state_plot
 ```
 
-### Change in Plumbing Accessibility 2022-2023 by County
+### Change in plumbing accessibility by county (2022-23)
 
-```{r}
+```{r histogram}
 water_insecurity_2022 <- read_csv(
   "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-01-28/water_insecurity_2022.csv",
   show_col_types = FALSE
