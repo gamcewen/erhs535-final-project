@@ -1,5 +1,6 @@
 ---
-title: "erhs535-final-project"
+title: "ERHS535 Final Project"
+author: "Gavin McEwen, Joe Beierle, Kristen Wright"
 output: 
   flexdashboard::flex_dashboard:
     orientation: rows
@@ -20,8 +21,18 @@ library(scales)
 knitr::opts_chunk$set(message = FALSE)
 ```
 
-Row {data-height=600}
+Row {data-height=500}
 ------------------------------------------------------------------------------
+
+### How to use
+
+Figures are created from [2025-01-28 Tidy Tuesday Data](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-01-28/readme.md)
+
+Hover over counties in the map to see the % of the population lacking plumbing in 2023.
+
+Top states ranked by change in % of population lacking plumbing 2022-23 are shown.
+
+A histogram shows the number of counties arranged by the percent change in access to plumbing between 2022-23.
 
 ### Water insecurity across US counties (2023)
 
@@ -62,14 +73,11 @@ p <- ggplot(counties_map) +
   scale_fill_viridis_c(name = "% lacking plumbing",
                        option = "magma") +
   theme_void() +
-  theme(legend.key.size = unit(0.4, "cm"),
-        legend.title = element_text(size = 9))
-ggplotly(p,
-         autosize = TRUE,
-         tooltip = "text")
+  theme(legend.position = "none")
+ggplotly(p, tooltip = "text")
 ```
 
-Row {data-height=400}
+Row {data-height=500}
 ------------------------------------------------------------------------------
 
 ### States with the largest changes (2022-23)
