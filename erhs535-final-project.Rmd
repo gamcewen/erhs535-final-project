@@ -61,8 +61,12 @@ p <- ggplot(counties_map) +
           linewidth = 0.1) +
   scale_fill_viridis_c(name = "% lacking plumbing",
                        option = "magma") +
-  theme_void()
-ggplotly(p, tooltip = "text")
+  theme_void() +
+  theme(legend.key.size = unit(0.4, "cm"),
+        legend.title = element_text(size = 9))
+ggplotly(p,
+         autosize = TRUE,
+         tooltip = "text")
 ```
 
 Row {data-height=400}
