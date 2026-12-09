@@ -306,7 +306,7 @@ ggplot (plumbing_change, aes (x = plumbing_difference)) +
   labs (title = "Change in Percentage of Population Lacking Plumbing from 2022 to 2023 by County",
         x = "Percentage Increase of Population with Access to Plumbing",
         y = "Number of Counties") +
-  theme_dark()
+  theme_grey()
 ```
 
 
