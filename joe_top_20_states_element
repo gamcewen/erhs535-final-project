@@ -169,7 +169,7 @@ state_plot <- ggplot(
 
   labs(
     title = "States with the Largest Changes in Plumbing Insecurity",
-    subtitle = "Top 20 states ranked by change in residents lacking complete plumbing per 100,000 residents (2022–2023)",
+    subtitle = "Top 20 states, change in plumbing per 100,000 residents (2022–2023)",
     x = "Change in Residents Lacking Complete Plumbing per 100,000 Residents",
     y = NULL
   ) +
