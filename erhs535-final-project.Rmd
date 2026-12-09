@@ -28,7 +28,7 @@ Row {data-height=500}
 
 Figures are created from [2025-01-28 Tidy Tuesday Data](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-01-28/readme.md)
 
-Hover over counties in the map to see the % of the population lacking plumbing in 2023. AK and HI are not drawn to scale, and PR is included to the right of HI. The map can easily be rescaled by zooming in (click and drag).
+Hover over counties in the map to see the % of the population lacking plumbing in 2023. AK and HI are not drawn to scale, and PR is included to the right of HI. The map can easily be resized by zooming in (click and drag).
 
 The next panel shows top states ranked by change in % of population lacking plumbing 2022-23.
 
