@@ -14,7 +14,7 @@ The complete raw data is contained at [2025-01-28 Tidy Tuesday Data](https://git
 
 ## Map of 2023 water insecurity
 
-The map shows the percentage of the population lacking water security in 2023. There are many counties for which data was not collected (shown in gray). The map initially shows up small, but can be resized by clicking and dragging to zoom. 
+The map shows the percentage of the population lacking water security in 2023. There are many counties for which data was not collected (shown in gray). AK, HI, and PR have been resized and relocated below the contiguous US. The map initially shows up small, but can be resized by clicking and dragging to zoom. 
 
 ## Top states by change in water insecurity (2022-23)
 
