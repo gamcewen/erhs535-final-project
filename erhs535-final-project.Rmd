@@ -303,6 +303,8 @@ ggplot (plumbing_change, aes (x = plumbing_difference)) +
   geom_vline(xintercept = 0, linetype = "dashed", color = "red") +
   annotate("text", x = -0.3, y = -7, label = "<- Decrease in plumbing access") +
   annotate("text", x = 0.3, y = -7, label = "Increase in plumbing access ->") +
+  annotate("text", x = 0.53, y = 8, label = "Peoria, IL") +
+  annotate("text", x = -0.64, y = 8, label = "Salem, NJ") +
   labs (title = "% Change of Population Lacking Plumbing by County (2022-2023)",
         x = "Percentage Increase of Population with Access to Plumbing",
         y = "Number of Counties") +
