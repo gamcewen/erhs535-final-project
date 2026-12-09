@@ -30,9 +30,9 @@ Figures are created from [2025-01-28 Tidy Tuesday Data](https://github.com/rford
 
 Hover over counties in the map to see the % of the population lacking plumbing in 2023.
 
-Top states ranked by change in % of population lacking plumbing 2022-23 are shown.
+The next panel shows top states ranked by change in % of population lacking plumbing 2022-23.
 
-A histogram shows the number of counties arranged by the percent change in access to plumbing between 2022-23.
+The final panel shows a histogram displaying the number of counties arranged by the percent change in access to plumbing between 2022-23.
 
 ### Water insecurity across US counties (2023)
 
@@ -72,8 +72,7 @@ p <- ggplot(counties_map) +
           linewidth = 0.1) +
   scale_fill_viridis_c(name = "% lacking plumbing",
                        option = "magma") +
-  theme_void() +
-  theme(legend.position = "none")
+  theme_void()
 ggplotly(p, tooltip = "text")
 ```
 
